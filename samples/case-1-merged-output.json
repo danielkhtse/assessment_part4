@@ -1,0 +1,60 @@
+{
+  "task_type": "grounded_multi_model_answer",
+  "request_id": "case-1",
+  "models": [
+    {
+      "model_id": "model_a",
+      "raw_answer": "The policy waiting period is now 30 days. The update applies to new claims only."
+    },
+    {
+      "model_id": "model_b",
+      "raw_answer": "The waiting period was changed to 30 days. The update applies to all open claims."
+    }
+  ],
+  "claims": [
+    {
+      "claim_id": "claim-1",
+      "text": "The waiting period was changed to 30 days.",
+      "canonical_form": "wait period change 30 day",
+      "status": "agreed",
+      "supported_by_models": [
+        "model_a",
+        "model_b"
+      ],
+      "contradicted_by_models": [],
+      "citations": [
+        {
+          "source_id": "policy_p4",
+          "snippet": "The waiting period is 30 days for new claims filed after July 1.",
+          "locator": "Policy PDF p.4",
+          "support_level": "full"
+        }
+      ]
+    },
+    {
+      "claim_id": "claim-2",
+      "text": "The update applies to new claims only.",
+      "canonical_form": "open claim",
+      "status": "conflicted",
+      "supported_by_models": [
+        "model_a",
+        "model_b"
+      ],
+      "contradicted_by_models": [
+        "model_a",
+        "model_b"
+      ],
+      "citations": [
+        {
+          "source_id": "policy_p5",
+          "snippet": "The update applies only to new claims and does not change existing open claims.",
+          "locator": "Policy PDF p.5",
+          "support_level": "full"
+        }
+      ]
+    }
+  ],
+  "confidence": 0.675,
+  "display_ready": true,
+  "validation_errors": []
+}

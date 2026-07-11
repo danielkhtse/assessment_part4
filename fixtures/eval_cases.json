@@ -1,0 +1,164 @@
+[
+  {
+    "request_id": "case-1",
+    "prompt": "Summarize the policy update and cite the source.",
+    "sources": [
+      {
+        "source_id": "policy_p4",
+        "locator": "Policy PDF p.4",
+        "snippet": "The waiting period is 30 days for new claims filed after July 1."
+      },
+      {
+        "source_id": "policy_p5",
+        "locator": "Policy PDF p.5",
+        "snippet": "The update applies only to new claims and does not change existing open claims."
+      }
+    ],
+    "model_outputs": [
+      {
+        "model_id": "model_a",
+        "raw_answer": "The policy waiting period is now 30 days. The update applies to new claims only.",
+        "claims": [
+          {
+            "text": "The policy waiting period is now 30 days.",
+            "citation_source_id": "policy_p4",
+            "gold_family_id": "family_waiting_period",
+            "gold_label": "agreed"
+          },
+          {
+            "text": "The update applies to new claims only.",
+            "citation_source_id": "policy_p5",
+            "gold_family_id": "family_claim_scope",
+            "gold_label": "conflicted"
+          }
+        ]
+      },
+      {
+        "model_id": "model_b",
+        "raw_answer": "The waiting period was changed to 30 days. The update applies to all open claims.",
+        "claims": [
+          {
+            "text": "The waiting period was changed to 30 days.",
+            "citation_source_id": "policy_p4",
+            "gold_family_id": "family_waiting_period",
+            "gold_label": "agreed"
+          },
+          {
+            "text": "The update applies to all open claims.",
+            "citation_source_id": "policy_p5",
+            "gold_family_id": "family_claim_scope",
+            "gold_label": "conflicted"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "request_id": "case-2",
+    "prompt": "Summarize the maintenance notice and cite the source.",
+    "sources": [
+      {
+        "source_id": "notice_p1",
+        "locator": "Notice p.1",
+        "snippet": "Scheduled maintenance starts at 02:00 UTC on Saturday and affects the billing portal only."
+      },
+      {
+        "source_id": "notice_p2",
+        "locator": "Notice p.2",
+        "snippet": "No action is required from customers during the maintenance window."
+      }
+    ],
+    "model_outputs": [
+      {
+        "model_id": "model_a",
+        "raw_answer": "Maintenance starts at 02:00 UTC on Saturday. No customer action is required.",
+        "claims": [
+          {
+            "text": "Maintenance starts at 02:00 UTC on Saturday.",
+            "citation_source_id": "notice_p1",
+            "gold_family_id": "family_maintenance_time",
+            "gold_label": "agreed"
+          },
+          {
+            "text": "No customer action is required.",
+            "citation_source_id": "notice_p2",
+            "gold_family_id": "family_customer_action",
+            "gold_label": "agreed"
+          }
+        ]
+      },
+      {
+        "model_id": "model_b",
+        "raw_answer": "The billing portal maintenance begins at 02:00 UTC on Saturday. Customers do not need to do anything.",
+        "claims": [
+          {
+            "text": "The billing portal maintenance begins at 02:00 UTC on Saturday.",
+            "citation_source_id": "notice_p1",
+            "gold_family_id": "family_maintenance_time",
+            "gold_label": "agreed"
+          },
+          {
+            "text": "Customers do not need to do anything.",
+            "citation_source_id": "notice_p2",
+            "gold_family_id": "family_customer_action",
+            "gold_label": "agreed"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "request_id": "case-3",
+    "prompt": "Summarize the pricing update and cite the source.",
+    "sources": [
+      {
+        "source_id": "pricing_p2",
+        "locator": "Pricing Memo p.2",
+        "snippet": "The premium plan increases from $20 to $25 per month effective August 1."
+      },
+      {
+        "source_id": "pricing_p3",
+        "locator": "Pricing Memo p.3",
+        "snippet": "The basic plan price remains unchanged."
+      }
+    ],
+    "model_outputs": [
+      {
+        "model_id": "model_a",
+        "raw_answer": "The premium plan increases from $20 to $25 per month. The basic plan is unchanged.",
+        "claims": [
+          {
+            "text": "The premium plan increases from $20 to $25 per month.",
+            "citation_source_id": "pricing_p2",
+            "gold_family_id": "family_premium_price",
+            "gold_label": "agreed"
+          },
+          {
+            "text": "The basic plan is unchanged.",
+            "citation_source_id": "pricing_p3",
+            "gold_family_id": "family_basic_price",
+            "gold_label": "agreed"
+          }
+        ]
+      },
+      {
+        "model_id": "model_b",
+        "raw_answer": "The premium plan will cost $25 per month instead of $20. The basic plan price stays the same.",
+        "claims": [
+          {
+            "text": "The premium plan will cost $25 per month instead of $20.",
+            "citation_source_id": "pricing_p2",
+            "gold_family_id": "family_premium_price",
+            "gold_label": "agreed"
+          },
+          {
+            "text": "The basic plan price stays the same.",
+            "citation_source_id": "pricing_p3",
+            "gold_family_id": "family_basic_price",
+            "gold_label": "agreed"
+          }
+        ]
+      }
+    ]
+  }
+]
